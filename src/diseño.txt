@@ -1,0 +1,132 @@
+====================
+Mario Laso Rodriguez
+====================
+
+-------------------
+<<abstract>> MandoDistancia implements Comparable
+-------------------
+# String modelo
+# double precio
+# boolean estado (inic. false)
+-------------------
++ mandoDistancia(String MandoDistancia(String modelo, double precio)
++ abstract encenderMando();
++ abstract apagarMando();
++ compareTo();
++ equals();
++ toString();
+-------------------
+
+
+-------------------
+<<interface>> Ajustable
+-------------------
++ subirVolumen();
++ bajarVolumen();
+-------------------
+
+
+-------------------
+<<interface>> Acelerable
+-------------------
++ subirVelocidad();
++ bajarVelocidad();
+-------------------
+
+
+-------------------
+<<exception>> MandoApagadoException extends Exception
+-------------------
++ mandoApagadoException();
+
+-------------------
+MandoTv extends MandoDistancia implements Ajustable
+-------------------
+- Int volumen
+- String canal
+Hereda:
+	# String modelo
+	# double precio
+	# boolean estado 
+-------------------
++ MandoTv(String modelo, double precio, String canal);
++ toString();
++ getCanal();
++ setCanal();
++ getVolumen();
+
+Hereda:
+	+ abstract encenderMando();
+	+ abstract apagarMando();
+Implementa:
+	+ subirVolumen() throws MandoApagadoException;
+	+ bajarVolumen() throws MandoApagadoException;
+--------------------
+
+
+-------------------
+MandoMinicadena extends MandoDistancia implements Ajustable
+-------------------
+- Int volumen
+Hereda:
+	# String modelo
+	# double precio
+	# boolean estado 
+-------------------
++ MandoMinicadena(String modelo, double precio);
++ toString();
++ getVolumen();
+Hereda:
+	+ abstract encenderMando();
+	+ abstract apagarMando();
+Implementa:
+	+ subirVolumen() throws MandoApagadoException;
+	+ bajarVolumen() throws MandoApagadoException;
+--------------------
+
+
+-------------------
+MandoAspiradora extends MandoDistancia implements Acelerable
+-------------------
+- Int velocidadAspiracion
+Hereda:
+	# String modelo
+	# double precio
+	# boolean estado
+-------------------
++ MandoAspiradora(String modelo, double precio);
++ toString();
++ get velocidadAspiracion();
+Hereda:
+	+ abstract encenderMando();
+	+ abstract apagarMando();
+Implementa:
+	+ subirVelocidad() throws MandoApagadoException;
+	+ bajarVelocidad() throws MandoApagadoException;
+--------------------
+
+
+-------------------
+MandoAireAc extends MandoDistancia implements Acelerable
+-------------------
+- String modo (Inic. "FRIO")
+- Int velocidadVentilador
+Hereda:
+	# String modelo
+	# double precio
+	# boolean estado
+-------------------
++ MandoAireAC(String modelo, double precio, double temperatura);
++ toString();
++ cambiarModoFuncionamiento();
++ getTemperatura();
++ setTemperatura();
++ getModoAire();
++ getVelocidadVentilador();
+Hereda:
+	+ abstract encenderMando();
+	+ abstract apagarMando();
+Implementa:
+	+ subirVelocidad() throws MandoApagadoException;
+	+ bajarVelocidad() throws MandoApagadoException;
+--------------------
